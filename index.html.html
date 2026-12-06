@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math 10 Offline-First Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 16px; background: #f8fafc; color: #1e293b; }
+    header { display: flex; justify-content: space-between; align-items: center; background: #2563eb; color: white; padding: 12px 16px; border-radius: 8px; }
+    .badge { padding: 4px 10px; border-radius: 12px; font-size: 0.85rem; font-weight: bold; }
+    .online { background: #22c55e; color: white; }
+    .offline { background: #ef4444; color: white; }
+    .card { background: white; padding: 16px; margin-top: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    button { background: #2563eb; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-top: 8px; }
+    button:hover { background: #1d4ed8; }
+    .remedial-box { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px; margin-top: 12px; }
+    .feedback { margin-top: 8px; font-weight: bold; }
+    input[type="text"], select, input[type="file"] { width: 100%; padding: 8px; margin-top: 6px; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h2 style="margin:0;">Math 10 Learning Hub</h2>
+    <small id="version-label">Content v1.0</small>
+  </div>
+  <div>
+    <span id="network-status" class="badge offline">Offline</span>
+    <span id="sync-queue-count" class="badge" style="background:#334155;">Pending Sync: 0</span>
+  </div>
+</header>
+
+<div class="card">
+  <label><strong>Student Full Name:</strong></label>
+  <input type="text" id="student-name" placeholder="Enter your name (e.g., Juan Dela Cruz)">
+</div>
+
+<div class="card">
+  <h3>1. Select Learning Competency</h3>
+  <select id="competency-select" onchange="loadCompetency()"></select>
+  <div id="tutorial-content" style="margin-top:12px;"></div>
+  <div id="personalized-remedial"></div>
+</div>
+
+<div class="card">
+  <h3>2. Interactive Practice Test</h3>
+  <div id="quiz-container"></div>
+  <button onclick="submitQuiz()">Submit Practice Test</button>
+  <div id="quiz-result" class="feedback"></div>
+</div>
+
+<div class="card">
+  <h3>3. Submit Performance Output (Works Offline!)</h3>
+  <p><small>Accepted: Image, 1-min Video/Audio, 5-slide PPT, PDF (Max ~25MB recommended for offline queue)</small></p>
+  <input type="file" id="output-file" accept="image/*,video/*,audio/*,.pdf,.ppt,.pptx">
+  <input type="text" id="output-notes" placeholder="Add brief notes or description...">
+  <button onclick="queueFileOutput()">Save & Submit Output</button>
+  <div id="upload-status" class="feedback"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
